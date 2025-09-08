@@ -1,89 +1,118 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
-    <style>
-        body {
-  font-family: Arial, sans-serif;
-  background: linear-gradient(to right, #8B0000, #B22222); /* Red gradient */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-  margin: 0;
-}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #8B0000, #B22222); /* Red gradient */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
 
-.container {
-  text-align: center;
-}
+    form {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 30px;
+      border-radius: 12px;
+      width: 320px;
+      box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.4);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
 
-form {
-  background: rgba(255, 255, 255, 0.12);
-  padding: 30px;
-  border-radius: 12px;
-  width: 320px;
-  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.4);
-  display: flex;
-  flex-direction: column; /* Makes elements vertical */
-  gap: 15px; /* Space between fields */
-}
+    h1 {
+      margin-bottom: 20px;
+      color: #fff;
+      text-align: center;
+    }
 
-h1 {
-  margin-bottom: 20px;
-  color: #fff;
-}
+    label {
+      text-align: left;
+      font-weight: bold;
+      color: #ffeaea;
+    }
 
-label {
-  text-align: left;
-  font-weight: bold;
-  color: #ffeaea;
-}
+    input {
+      padding: 10px;
+      border: 1px solid #ff4d4d;
+      border-radius: 8px;
+      outline: none;
+      background: #fff;
+      color: #333;
+      font-size: 14px;
+    }
 
-input {
-  padding: 10px;
-  border: 1px solid #ff4d4d;
-  border-radius: 8px;
-  outline: none;
-  background: #fff;
-  color: #333;
-  font-size: 14px;
-}
+    input:focus {
+      border-color: #cc0000;
+      box-shadow: 0 0 6px rgba(204, 0, 0, 0.5);
+    }
 
-input:focus {
-  border-color: #cc0000;
-  box-shadow: 0 0 6px rgba(204, 0, 0, 0.5);
-}
+    button {
+      padding: 12px;
+      background: #cc0000;
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
 
-button {
-  padding: 12px;
-  background: s#f1f2f5;
-  border: none;
-  border-radius: 8px;
-  color: #fff;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: background 0.3s ease;
-}
+    button:hover {
+      background: #a30000;
+    }
 
-button:hover {
-  background: #a30000;
-}
-
-    </style>
+    #message {
+      text-align: center;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+  </style>
 </head>
 <body>
+  <form id="loginForm">
     <h1>Login</h1>
-    <form action="/submit_login" method="post">
-        <label for="username">Username:</label>
-        <input type="text" id="username" name="username" required><br><br>
+    <label for="username">Username:</label>
+    <input type="text" id="username" name="username" required>
 
-        <label for="password">Password:</label>
-        <input type="password" id="password" name="password" required><br><br>
+    <label for="password">Password:</label>
+    <input type="password" id="password" name="password" required>
 
-        <button type="submit">Login</button>
-    </form>
+    <button type="submit">Login</button>
+    <p id="message"></p>
+  </form>
+
+<script>
+  document.getElementById("loginForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    let inputUser = document.getElementById("username").value.trim();
+    let inputPass = document.getElementById("password").value.trim();
+    let storedUser = localStorage.getItem("username");
+    let storedPass = localStorage.getItem("password");
+
+    let msg = document.getElementById("message");
+
+    if (inputUser === storedUser && inputPass === storedPass) {
+      msg.style.color = "lightgreen";
+      msg.textContent = "✅ Login successful! Redirecting...";
+
+      setTimeout(() => {
+        window.location.href = "nextpage.html"; // success page
+      }, 1500);
+    } else {
+      msg.style.color = "yellow";
+      msg.textContent = "❌ Invalid username or password!";
+    }
+  });
+</script>
+
 </body>
 </html>

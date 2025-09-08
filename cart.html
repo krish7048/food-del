@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Menu</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #8B0000, #B22222); /* Red theme */
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    h1 {
+      margin: 0;
+    }
+
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .item {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+
+    .item img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin: 10px 0;
+    }
+
+    .item button {
+      background: #ff4444;
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .item button:hover {
+      background: #cc0000;
+    }
+
+    /* Cart Section */
+    .cart {
+      background: rgba(0, 0, 0, 0.4);
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 600px;
+      margin: 20px auto;
+    }
+
+    .cart h2 {
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    #cart-items {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 15px;
+    }
+
+    #cart-items li {
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .cart strong {
+      color: #ffcccc;
+    }
+
+    .cart button {
+      display: block;
+      margin: auto;
+      background: #00cc66;
+      padding: 10px 20px;
+      font-size: 1rem;
+      border-radius: 8px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: rgba(0, 0, 0, 0.5);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🍴 Radhey Krishna Food Corner Menu</h1>
+  </header>
+
+  <!-- Menu Section -->
+  <section class="menu">
+    <div class="item">
+      <h3>🍕 Vada Pav</h3>
+      <img src="vada_pav.jpg" alt="Vada Pav">
+      <p>Price: ₹50</p>
+      <button onclick="addToCart('Vada Pav', 50)">Order Now</button>
+    </div>
+
+    <div class="item">
+      <h3>🍔 Cheeseburger</h3>
+      <img src="image-DF9YHD-1744461233.jpg" alt="Cheeseburger">
+      <p>Price: ₹150</p>
+      <button onclick="addToCart('Cheeseburger', 150)">Order Now</button>
+    </div>
+
+    <div class="item">
+      <h3>🥘 Pav Bhaji</h3>
+      <img src="pav_bhaji.jpg" alt="Pav Bhaji">
+      <p>Price: ₹120</p>
+      <button onclick="addToCart('Pav Bhaji', 120)">Order Now</button>
+    </div>
+
+    <div class="item">
+      <h3>🍲 Chole Bhature</h3>
+      <img src="chole_bhature.jpg" alt="Chole Bhature">
+      <p>Price: ₹150</p>
+      <button onclick="addToCart('Chole Bhature', 150)">Order Now</button>
+    </div>
+
+    <div class="item">
+      <h3>🥗 Veg Thali</h3>
+      <img src="veg_thali.jpg" alt="Veg Thali">
+      <p>Price: ₹200</p>
+      <button onclick="addToCart('Veg Thali', 200)">Order Now</button>
+    </div>
+    <div class="item">
+      <h3>🍕 Margherita Pizza</h3>
+      <img src="m_pizza.jpg" alt="Margherita Pizza">
+      <p>Price: ₹250</p>
+      <button onclick="addToCart('Margherita Pizza', 250)">Order Now</button>
+    </div>
+    <div class="item">
+      <h3>🥟 Veg Momos</h3>
+      <img src="v_momos.jpg" alt="Veg Momos">
+      <p>Price: ₹100</p>
+      <button onclick="addToCart('Veg Momos', 100)">Order Now</button>
+    </div>
+    <div class="item">
+      <h3>☕ Coffee</h3>
+      <img src="coffee.jpg" alt="Coffee">
+      <p>Price: ₹60</p>
+      <button onclick="addToCart('Coffee', 60)">Order Now</button>
+  </div> 
+  </section>
+
+  <!-- Cart Section -->
+  <section class="cart">
+    <h2>🛒 Your Cart</h2>
+    <ul id="cart-items"></ul>
+    <p><strong>Total: ₹<span id="total">0</span></strong></p>
+    <button onclick="checkout()">✅ Place Order</button>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Radhey Krishna Food Corner | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    let cart = [];
+    let total = 0;
+
+    function addToCart(item, price) {
+      cart.push({ item, price });
+      total += price;
+      displayCart();
+    }
+
+    function displayCart() {
+      let cartItems = document.getElementById("cart-items");
+      cartItems.innerHTML = "";
+      cart.forEach((c) => {
+        let li = document.createElement("li");
+        li.textContent = `${c.item} - ₹${c.price}`;
+        cartItems.appendChild(li);
+      });
+      document.getElementById("total").textContent = total;
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+      }
+      alert("✅ Order placed successfully! Thank you for ordering.");
+      cart = [];
+      total = 0;
+      displayCart();
+    }
+  </script>
+</body>
+</html>

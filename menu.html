@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu</title>
+    <style>
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Body background */
+        body {
+            background: linear-gradient(to right, #8B0000, #B22222);
+            /* red theme */
+            color: #fff;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Menu box */
+        .menu-items {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 30px;
+            border-radius: 12px;
+            width: 700px;
+            margin: 40px auto;
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        /* Menu heading */
+        .menu-items h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #ffdddd;
+            font-size: 2rem;
+        }
+
+        /* Menu list */
+        .menu-items ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            padding: 0;
+        }
+
+        /* Each dish card */
+        .menu-items li {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #fff2f2;
+        }
+
+        /* Dish images */
+        .menu-items img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin: 10px 0;
+            border: 2px solid #cc0000;
+        }
+
+        /* Buttons */
+        button {
+            background: #ff4444;
+            color: #fff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #cc0000;
+        }
+
+        /* Cart box */
+        .cart {
+            background: rgba(0, 0, 0, 0.3);
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 10px;
+            width: 600px;
+            text-align: left;
+        }
+
+        .cart h3 {
+            margin-bottom: 10px;
+            color: #ffeaea;
+        }
+
+        .cart ul {
+            list-style: none;
+            margin-bottom: 15px;
+        }
+
+        .cart ul li {
+            margin: 5px 0;
+        }
+
+        .cart strong {
+            color: #ffcccc;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.4);
+            color: #ffdddd;
+        }
+    </style>
+</head>
+
+<body>
+    <section class="menu-items">
+        <h2>Our Delicious Dishes</h2>
+        <ul>
+            <li>
+                🍕 Vada Pav
+                <img src="vada_pav.jpg" alt="Vada Pav">
+                <br> Price: ₹50 <br>
+                <button onclick="addToCart('Vada Pav', 50)">Order Now</button>
+            </li>
+            <li>
+                🍔 Classic Cheeseburger
+                <img src="image-DF9YHD-1744461233.jpg" alt="Cheeseburger">
+                <br> Price: ₹150 <br>
+                <button onclick="addToCart('Cheeseburger', 150)">Order Now</button>
+            </li>
+            <li>
+                Pav Bhaji
+                <img src="pav_bhaji.jpg" alt="Pav Bhaji">
+                <br> Price: ₹120 <br>
+                <button onclick="addToCart('Pav Bhaji', 120)">Order Now</button>
+            </li>
+            <li>
+                Chole Bhature
+                <img src="chole_bhature.jpg" alt="Chole Bhature">
+                <br> Price: ₹150 <br>
+                <button onclick="addToCart('Chole Bhature', 150)">Order Now</button>
+            </li>
+            <li>
+                Veg Thali
+                <img src="veg_thali.jpg" alt="Veg Thali">
+                <br> Price: ₹200 <br>
+                <button onclick="addToCart('Veg Thali', 200)">Order Now</button>
+            </li>
+            <li>
+                Margherita Pizza
+                <img src="m_pizza.jpg" alt="Margherita Pizza">
+                <br> Price: ₹250 <br>
+                <button onclick="addToCart('Margherita Pizza', 250)">Order Now</button>
+            </li>
+            <li>
+                Veg Momos
+                <img src="v_momos.jpg" alt="Veg Momos">
+                <br> Price: ₹100 <br>
+                <button onclick="addToCart('Veg Momos', 100)">Order Now</button>
+            </li>
+            <li>
+                Coffee
+                <img src="coffee.jpg" alt="Coffee">
+                <br> Price: ₹60 <br>
+                <button onclick="addToCart('Coffee', 60)">Order Now</button>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Cart Section -->
+    <div class="cart">
+        <h3>🛒 Your Order</h3>
+        <ul id="cart-items"></ul>
+        <p><strong>Total: ₹<span id="total">0</span></strong></p>
+        <button onclick="checkout()">✅ Place Order</button>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Radhey Krishna Food Corner | All Rights Reserved</p>
+    </footer>
+
+    <script>
+        let cart = [];
+        let total = 0;
+
+        function addToCart(item, price) {
+            cart.push({ item, price });
+            total += price;
+            displayCart();
+        }
+
+        function displayCart() {
+            let cartItems = document.getElementById("cart-items");
+            cartItems.innerHTML = "";
+            cart.forEach((c, index) => {
+                let li = document.createElement("li");
+                li.textContent = `${c.item} - ₹${c.price}`;
+                cartItems.appendChild(li);
+            });
+            document.getElementById("total").textContent = total;
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert("Your cart is empty!");
+                return;
+            }
+            alert("✅ Order placed successfully! Thank you for ordering.");
+            cart = [];
+            total = 0;
+            displayCart();
+        }
+    </script>
+</body>
+
+</html>
